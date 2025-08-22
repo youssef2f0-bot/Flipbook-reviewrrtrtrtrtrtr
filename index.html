@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>مشاهدة عينة من كتاب "يوميات صيدلاني" A4 - RTL</title>
+
+    <!-- مكتبة التقليب (CSS) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/css/page-flip.min.css"
+    />
+    <!-- أنماطك -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>مشاهدة عينة من كتاب "يوميات صيدلاني"</h1>
+      <p>تقليب واقعي + صوت + أسهم ولوحة مفاتيح + تكبير/تصغير</p>
+    </header>
+
+    <main id="bookShell" class="book-shell">
+      <!-- Viewport للسحب/pan أثناء التكبير -->
+      <div id="viewport" class="book-viewport">
+        <!-- طبقة التحريك -->
+        <div id="panwrap" class="pan-wrap">
+          <!-- طبقة التكبير -->
+          <div id="scalewrap" class="scale-wrap">
+            <!-- حاوية الكتاب -->
+            <div id="flipbook" class="flip-book">
+              <!-- الصفحات الداخلية (الصور) -->
+              <div class="page">
+                <div class="page-content">
+                  <img src="images/6.jpeg" alt="صورة 6" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+              </div>
+
+              <div class="page">
+                <div class="page-content">
+                  <img src="images/7.jpeg" alt="صورة 7" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+              </div>
+
+              <div class="page">
+                <div class="page-content">
+                  <img src="images/52.jpeg" alt="صورة 52" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+              </div>
+
+              <div class="page">
+                <div class="page-content">
+                  <img src="images/53.jpeg" alt="صورة 53" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- أسهم التنقل (تظل في مكانها) -->
+      <button id="prevBtn" class="nav-arrow left" aria-label="الصفحة السابقة" title="الصفحة السابقة (→)">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+      </button>
+      <button id="nextBtn" class="nav-arrow right" aria-label="الصفحة التالية" title="الصفحة التالية (←)">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path fill="currentColor" d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L12.17 12z"/>
+        </svg>
+      </button>
+
+      <!-- مؤشر الصفحة -->
+      <div id="indicator" class="page-indicator">-- / --</div>
+
+      <!-- شريط الأدوات -->
+      <div class="controls" aria-label="أدوات" role="toolbar">
+        <button id="zoomOutBtn" class="ctrl" aria-label="تصغير" title="تصغير (−)">−</button>
+        <button id="zoomInBtn" class="ctrl" aria-label="تكبير" title="تكبير (+)">+</button>
+
+        <!-- زر إعادة الزوم بسهم دائري -->
+        <button id="zoomResetBtn" class="ctrl" aria-label="إعادة التكبير إلى 100%" title="إعادة التكبير إلى 100%">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+
+        <span class="divider"></span>
+        <button id="fsBtn" class="ctrl" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>
+      </div>
+
+      <!-- صوت التقليب: ضع flip.mp3 بجانب هذا الملف -->
+      <audio id="flipSnd" src="flip.mp3" preload="auto"></audio>
+    </main>
+
+    <!-- مكتبة التقليب (JS) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+    <!-- سكربتك -->
+    <script defer src="script.js"></script>
+  </body>
+</html>
